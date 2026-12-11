@@ -87,6 +87,9 @@ summary { min-height: 44px; padding: .6rem 0; cursor: pointer; font-weight: 650;
 details .secondary { margin-block: .75rem; }
 .status { margin-top: .75rem; }
 .status:empty { margin: 0; }
+.result-guide { margin-top: 1.4rem; }
+.result-guide h3 { margin: 0 0 .65rem; font-size: 1.15rem; line-height: 1.25; }
+.result-guide p { max-width: 68ch; padding-bottom: .85rem; }
 .word-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 1rem 2rem; }
 .word-tool { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .35rem .7rem; }
 .word-tool label, .word-guide { grid-column: 1 / -1; }
@@ -102,7 +105,6 @@ details .secondary { margin-block: .75rem; }
 .article article > section { margin-top: 2rem; }
 .guide-steps { padding-inline-start: 1.4rem; }
 .guide-steps li { margin-block: .65rem; }
-.guide-faq h2 { margin-bottom: .85rem; }
 
 .classic { --canvas: #f7f4fb; --surface: #fff; --text: #261e36; --muted: #5b506b; --primary: #59398a; --deep: #452b6e; --line: #dfd6ed; --accent: #f3dfa5; }
 .classic .hero { display: block; max-width: 760px; padding-block: 2.5rem 1.25rem; }
