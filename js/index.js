@@ -1,7 +1,7 @@
 const classic = new URLSearchParams(location.search).get("design") === "classic";
 document.body.classList.toggle("classic", classic);
 if (classic) {
-  document.querySelector("h1").textContent = "О методике Сюцай";
+  document.querySelector("h1").textContent = "О науке Сюцай";
   document.querySelector(".intro p").textContent =
     "Сюцай — методика интерпретации даты рождения. Александр Грицких собрал здесь материалы, калькуляторы и информацию о консультациях.";
 }
