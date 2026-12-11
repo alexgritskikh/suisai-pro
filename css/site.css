@@ -100,8 +100,8 @@ details .secondary { margin-block: .75rem; }
 .article { max-width: 760px; padding-block: 3rem 0; }
 .article p { margin-block: .8rem 1.1rem; }
 .article article > section { margin-top: 2rem; }
-.guide-steps, .guide-sources { padding-inline-start: 1.4rem; }
-.guide-steps li, .guide-sources li { margin-block: .65rem; }
+.guide-steps { padding-inline-start: 1.4rem; }
+.guide-steps li { margin-block: .65rem; }
 .guide-faq h2 { margin-bottom: .85rem; }
 
 .classic { --canvas: #f7f4fb; --surface: #fff; --text: #261e36; --muted: #5b506b; --primary: #59398a; --deep: #452b6e; --line: #dfd6ed; --accent: #f3dfa5; }
