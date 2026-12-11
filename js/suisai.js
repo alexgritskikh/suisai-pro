@@ -44,18 +44,10 @@ const letterToNumberList = [
     createLetterNumber(9, '9'),
 ]
 function calculateLetterToNumber(text) {
-    console.log(text)
-    let letters = text.split("")
-    console.log(letters)
-    let result = 0
-    letters.forEach(letter => {
-        letterToNumberList.forEach(letterValue => {
-            console.log(letter)
-            if (letterValue.letters.includes(letter.toLowerCase())) {
-                return result += letterValue.value
-            }
-        })
-    })
-    console.log('result', result)
-    return result
+    let result = 0;
+    for (const letter of text.toLowerCase()) {
+        const match = letterToNumberList.find(entry => entry.letters.includes(letter));
+        result += match?.value ?? 0;
+    }
+    return result;
 }
