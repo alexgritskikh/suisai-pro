@@ -1,7 +1,7 @@
 const classic = new URLSearchParams(location.search).get("design") === "classic";
 document.body.classList.toggle("classic", classic);
 if (classic) {
-  document.querySelector("h1").textContent = "О методике Сюцай";
+  document.querySelector("h1").textContent = "О науке Сюцай";
   document.querySelector(".intro p").textContent =
     "Сюцай — методика интерпретации даты рождения. Александр Грицких собрал здесь материалы, калькуляторы и информацию о консультациях.";
 }
@@ -84,27 +84,54 @@ form.addEventListener("submit", event => {
     return;
   }
 
-  const name = data.get("name").trim();
-  const formattedDate = new Intl.DateTimeFormat("ru-RU", { timeZone: "UTC" }).format(date);
-  calculation = {
-    person: name ? `${name} · ${formattedDate}` : formattedDate,
-    numbers: {
-      consciousness: simplify(day),
-      mission: simplify(`${day}${month}${year}`),
-      year: simplify(`${day}${month}${new Date().getFullYear()}`),
-    },
-  };
-  get("result-person").textContent = calculation.person;
-  for (const [key, number] of Object.entries(calculation.numbers)) {
-    get(`number-${key}`).textContent = number;
+  showCalculation(date, data.get("name").trim());
+});
+
+function calculationSteps(digits) {
+  let number = digits;
+  const steps = [];
+  while (number.length > 1) {
+    const parts = [...number];
+    number = String(parts.reduce((sum, digit) => sum + Number(digit), 0));
+    steps.push(`${parts.join(" + ")} = ${number}`);
   }
+  return steps.join(" → ") || number;
+}
+
+function showCalculation(date, name, example = false) {
+  const day = date.getUTCDate();
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const year = date.getUTCFullYear();
+  const currentYear = new Date().getFullYear();
+  const formattedDate = new Intl.DateTimeFormat("ru-RU", { timeZone: "UTC" }).format(date);
+  const title = example ? "Пример расчёта" : "Ваш расчёт";
+  const inputs = {
+    consciousness: String(day),
+    mission: `${String(day).padStart(2, "0")}${month}${year}`,
+    year: `${String(day).padStart(2, "0")}${month}${currentYear}`,
+  };
+  calculation = {
+    title,
+    person: name ? `${name} · ${formattedDate}` : formattedDate,
+    numbers: Object.fromEntries(Object.entries(inputs).map(([key, digits]) => [key, simplify(digits)])),
+  };
+  resultHeading.textContent = title;
+  get("result-person").textContent = calculation.person;
+  for (const [key, digits] of Object.entries(inputs)) {
+    get(`number-${key}`).textContent = calculation.numbers[key];
+    get(`formula-${key}`).textContent = calculationSteps(digits);
+  }
+  get("discuss-result").hidden = example;
   copyStatus.textContent = "";
   results.hidden = false;
   for (const details of results.querySelectorAll("details[open]")) showDescription(details);
   resultHeading.focus();
-});
+}
 
 form.querySelector('button[type="submit"]').disabled = false;
+const exampleButton = get("show-example");
+exampleButton.addEventListener("click", () => showCalculation(new Date(Date.UTC(1992, 2, 24)), "", true));
+exampleButton.hidden = false;
 
 for (const details of results.querySelectorAll("details")) {
   details.addEventListener("toggle", () => {
@@ -126,7 +153,7 @@ results.addEventListener("click", async event => {
       const sections = await Promise.all(Object.keys(descriptions).map(async item => {
         return `${get(item).querySelector("summary").textContent}\n${await descriptionText(item, current)}`;
       }));
-      text = [`Расчёт Сюцай\n${current.person}\nЧисло сознания: ${consciousness}. Миссия: ${mission}. Личный год: ${year}`, ...sections].join("\n\n");
+      text = [`${current.title} Сюцай\n${current.person}\nЧисло сознания: ${consciousness}. Миссия: ${mission}. Личный год: ${year}`, ...sections].join("\n\n");
     } else {
       text = await descriptionText(key, current);
     }
@@ -177,18 +204,4 @@ wordInput.addEventListener("input", () => {
     ? `${number} · ${wordMeanings[number - 1].textContent}`
     : "0";
   if (number) wordResult.dataset.text = "";
-});
-
-const invite = get("invite-details");
-invite.addEventListener("toggle", async () => {
-  const text = get("inviteText");
-  if (!invite.open || text.dataset.loaded) return;
-  text.textContent = "Загружаем…";
-  try {
-    await loadDescription("inviteDescription");
-    text.textContent = inviteDescription.trim();
-    text.dataset.loaded = "true";
-  } catch {
-    text.textContent = "Не удалось загрузить текст. Закройте и снова откройте раздел.";
-  }
 });

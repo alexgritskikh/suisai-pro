@@ -26,7 +26,7 @@
       <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">С</span> Сюцай <span>PRO</span></a>
       <div class="nav-links">
         <a href="#number">Число слова</a>
-        <a href="about-suisai.html">О Сюцай</a>
+        <a href="about-suisai.html">О науке Сюцай</a>
         <a href="#contacts">Контакты</a>
       </div>
     </nav>
@@ -54,6 +54,7 @@
           <p class="form-error" id="date-error" aria-live="polite" hidden></p>
           <button type="submit" class="button" disabled>Рассчитать <span aria-hidden="true">→</span></button>
         </form>
+        <button type="button" class="secondary example-button" id="show-example" hidden>Посмотреть пример</button>
         <noscript><p>Для расчёта включите JavaScript в браузере.</p></noscript>
       </section>
     </div>
@@ -67,16 +68,50 @@
         <button type="button" class="secondary" data-copy="all">Копировать весь расчёт</button>
       </div>
       <dl class="metrics">
-        <div><dt>Число сознания</dt><dd id="number-consciousness"></dd></div>
-        <div><dt>Миссия</dt><dd id="number-mission"></dd></div>
-        <div><dt>Личный год</dt><dd id="number-year"></dd></div>
+        <div>
+          <dt>Число сознания</dt>
+          <dd><strong id="number-consciousness"></strong><p>Тема привычных реакций и мотивов.</p></dd>
+        </div>
+        <div>
+          <dt>Миссия</dt>
+          <dd><strong id="number-mission"></strong><p>Тема действий и решений.</p></dd>
+        </div>
+        <div>
+          <dt>Личный год</dt>
+          <dd><strong id="number-year"></strong><p>Тема для размышления о текущем годе.</p></dd>
+        </div>
       </dl>
+      <details>
+        <summary>Как получились эти числа</summary>
+        <dl class="formula-list">
+          <div><dt>Цифры дня рождения</dt><dd id="formula-consciousness"></dd></div>
+          <div><dt>Цифры полной даты рождения</dt><dd id="formula-mission"></dd></div>
+          <div><dt>Цифры дня, месяца и текущего года</dt><dd id="formula-year"></dd></div>
+        </dl>
+        <a class="text-link" href="about-suisai.html#calculation">О правилах расчёта</a>
+      </details>
       <details id="chs" data-description="chs"><summary>Число сознания</summary><p class="description"></p><button type="button" class="secondary" data-copy="chs">Копировать число сознания</button></details>
       <details id="triggers" data-description="triggers"><summary>Триггеры числа сознания</summary><p class="description"></p><button type="button" class="secondary" data-copy="triggers">Копировать триггеры</button></details>
       <details id="mission" data-description="mission"><summary>Миссия</summary><p class="description"></p><button type="button" class="secondary" data-copy="mission">Копировать миссию</button></details>
       <details id="task" data-description="task"><summary>Задача от Творца</summary><p class="description"></p><button type="button" class="secondary" data-copy="task">Копировать задачу</button></details>
       <details id="year" data-description="year"><summary>Личный год</summary><p class="description"></p><button type="button" class="secondary" data-copy="year">Копировать личный год</button></details>
       <p class="status" id="copy-status" role="status"></p>
+      <section class="result-guide" aria-labelledby="result-guide-title">
+        <h3 id="result-guide-title">Как читать свой расчёт</h3>
+        <details>
+          <summary>Чем число сознания отличается от миссии?</summary>
+          <p>Число сознания получают из дня рождения, а миссию — из всей даты. Например, для 24 марта 1992 года число сознания равно 6 (2 + 4), а миссия — 3 (сумма цифр полной даты равна 30, затем 3 + 0). В Сюцай первое число связывают с привычными реакциями, второе — с тем, как человек действует.</p>
+        </details>
+        <details>
+          <summary>С какого числа начать разбор?</summary>
+          <p>Начните с числа сознания. Прочитайте расшифровку и вспомните недавнюю ситуацию, в которой вы принимали решение. Что из описания похоже на вашу реакцию? Где ваш опыт отличается?</p>
+        </details>
+        <details>
+          <summary>С каким вопросом можно прийти на консультацию?</summary>
+          <p>Можно обсудить повторяющуюся трудность в общении, выбор направления в работе или ту часть расчёта, которую хочется понять подробнее. Для начала достаточно одной конкретной ситуации или вопроса.</p>
+        </details>
+      </section>
+      <a class="text-link" id="discuss-result" href="#contacts" hidden>Обсудить результат с Александром</a>
     </section>
 
     <section class="panel section word-panel" id="number" aria-labelledby="word-title">
@@ -99,17 +134,32 @@
       </details>
     </section>
 
-    <section class="panel section contact-panel" id="contacts">
+    <section class="panel section contact-panel" id="contacts" aria-labelledby="consultation-topics">
       <div id="invite">
-        <h2>Консультация с Александром Грицких</h2>
-        <p>Обсудите свой расчёт и узнайте о формате личной консультации.</p>
-        <details id="invite-details">
-          <summary>Темы консультации</summary>
-          <p class="description" id="inviteText"></p>
-        </details>
+        <h2 id="consultation-topics">Что можно обсудить на консультации</h2>
+        <p>Можно прийти с конкретным вопросом или просто с интересом к своему расчёту. Начнём с того, что сейчас для вас важно, и обсудим, как это связано с темами разбора Сюцай.</p>
       </div>
+      <ul class="consultation-topics" role="list">
+        <li>
+          <h3>Понять себя</h3>
+          <p><strong>Что даётся мне легко, а что требует больше усилий?</strong> Поговорим о ваших сильных сторонах, привычных реакциях и о том, что помогает вам чувствовать себя увереннее.</p>
+        </li>
+        <li>
+          <h3>Отношения и общение</h3>
+          <p><strong>Как лучше понимать близких и говорить о том, что важно мне?</strong> Можно обсудить общение в паре, семье, с друзьями или коллегами на примере знакомой вам ситуации.</p>
+        </li>
+        <li>
+          <h3>Работа и развитие</h3>
+          <p><strong>Какие задачи мне интересны и в чём я хочу развиваться?</strong> Обсудим, что вам нравится в нынешнем деле, какие способности хочется использовать чаще и что было бы интересно попробовать.</p>
+        </li>
+        <li>
+          <h3>Бизнес-консультация</h3>
+          <p>Поймите, что важно партнёру, какие аргументы для него убедительны и как предложить условия, выгодные обеим сторонам.</p>
+          <p>Для разбора по Сюцай достаточно даты рождения. На её основе подберём, как выстроить общение между коллегами, наладить работу отделов и вести переговоры с партнёрами.</p>
+        </li>
+      </ul>
       <div class="contact-links">
-        <a class="button" href="https://t.me/alexgritskikh">Telegram <span aria-hidden="true">↗</span></a>
+        <a class="button" href="https://t.me/alexgritskikh">Написать Александру о консультации <span aria-hidden="true">↗</span></a>
         <a class="secondary" href="https://wa.me/79184944449">WhatsApp <span aria-hidden="true">↗</span></a>
       </div>
     </section>
@@ -117,7 +167,7 @@
 
   <footer class="shell footer">
     <a class="brand" href="./">Сюцай <span>PRO</span></a>
-    <a href="about-suisai.html">О методике</a>
+    <a href="about-suisai.html">О науке Сюцай</a>
   </footer>
 </body>
 </html>
