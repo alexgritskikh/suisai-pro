@@ -96,8 +96,13 @@ details .secondary { margin-block: .75rem; }
 .word-tool output { display: grid; place-items: center; min-width: 46px; min-height: 46px; padding-inline: .5rem; border-radius: 10px; background: #edf2e8; font-weight: 700; }
 .word-tool output[data-text] { grid-column: 1 / -1; justify-items: start; color: var(--muted); font-weight: 500; }
 .word-guide ol { padding-left: 1.6rem; }
-.contact-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 1rem; }
-.contact-panel details { margin-top: 1rem; }
+.contact-panel #invite > p { max-width: 62ch; }
+.consultation-topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-block: 1.2rem; padding: 0; list-style: none; }
+.consultation-topics li { padding: clamp(1rem, 2vw, 1.35rem); border: 1px solid var(--line); border-radius: 12px; }
+.consultation-topics h3 { margin: 0 0 .45rem; font-size: 1.1rem; line-height: 1.25; }
+.consultation-topics strong { color: var(--text); font-weight: 650; }
+.consultation-topics p + p { margin-top: .55rem; }
+.contact-panel .button { text-align: center; }
 .contact-links { gap: .5rem; }
 .footer { min-height: 75px; font-size: .9rem; }
 .article { max-width: 760px; padding-block: 3rem 0; }
@@ -113,12 +118,12 @@ details .secondary { margin-block: .75rem; }
 .classic .intro p { max-width: 63ch; }
 .classic .metrics div, .classic output, .classic .secondary:hover { background: #f3edf9; }
 .classic :focus-visible { outline-color: #59398a; }
-.classic .word-panel, .classic .contact-panel { display: block; }
-.classic .word-tool, .classic .contact-links { margin-block: 1rem; }
+.classic .word-panel { display: block; }
+.classic .word-tool { margin-block: 1rem; }
 
 @media (max-width: 740px) {
   .shell { width: min(100% - 32px, 1120px); }
-  .hero, .word-panel, .contact-panel { grid-template-columns: minmax(0, 1fr); }
+  .hero, .word-panel, .consultation-topics { grid-template-columns: minmax(0, 1fr); }
   .hero { gap: 1.25rem; padding-block: 1.6rem 1.15rem; }
   .intro p { margin-block: .8rem .35rem; }
   .nav { gap: .15rem 1rem; }

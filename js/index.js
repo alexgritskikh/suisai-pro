@@ -205,17 +205,3 @@ wordInput.addEventListener("input", () => {
     : "0";
   if (number) wordResult.dataset.text = "";
 });
-
-const invite = get("invite-details");
-invite.addEventListener("toggle", async () => {
-  const text = get("inviteText");
-  if (!invite.open || text.dataset.loaded) return;
-  text.textContent = "Загружаем…";
-  try {
-    await loadDescription("inviteDescription");
-    text.textContent = inviteDescription.trim();
-    text.dataset.loaded = "true";
-  } catch {
-    text.textContent = "Не удалось загрузить текст. Закройте и снова откройте раздел.";
-  }
-});
