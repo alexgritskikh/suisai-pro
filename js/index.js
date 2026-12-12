@@ -3,7 +3,7 @@ document.body.classList.toggle("classic", classic);
 if (classic) {
   document.querySelector("h1").textContent = "О науке Сюцай";
   document.querySelector(".intro p").textContent =
-    "В науке Сюцай дата рождения служит отправной точкой для разбора. Александр Грицких собрал здесь материалы, калькуляторы и информацию о консультациях.";
+    "Введите дату рождения, чтобы получить расчёт по Сюцай. Ниже вы найдёте расшифровки и сможете задать вопрос Александру Грицких.";
 }
 
 const get = id => document.getElementById(id);
@@ -30,7 +30,7 @@ let calculation;
 function loadDescription(file) {
   if (!files.has(file)) {
     const script = document.createElement("script");
-    script.src = new URL(`${file}.js`, descriptionsURL).href;
+    script.src = new URL(`${file}.js?v=20261212`, descriptionsURL).href;
     files.set(file, new Promise((resolve, reject) => {
       script.onload = resolve;
       script.onerror = () => {
@@ -58,7 +58,7 @@ async function showDescription(details) {
     const text = await descriptionText(details.dataset.description, current);
     if (calculation === current) output.textContent = text;
   } catch {
-    if (calculation === current) output.textContent = "Не удалось загрузить описание. Закройте и снова откройте раздел.";
+    if (calculation === current) output.textContent = "Не удалось загрузить описание. Закройте раздел и откройте его снова.";
   }
 }
 
@@ -150,10 +150,8 @@ results.addEventListener("click", async event => {
     let text;
     if (key === "all") {
       const { consciousness, mission, year } = current.numbers;
-      const sections = await Promise.all(Object.keys(descriptions).map(async item => {
-        return `${get(item).querySelector("summary").textContent}\n${await descriptionText(item, current)}`;
-      }));
-      text = [`${current.title} Сюцай\n${current.person}\nЧисло сознания: ${consciousness}. Миссия: ${mission}. Личный год: ${year}`, ...sections].join("\n\n");
+      const sections = await Promise.all(Object.keys(descriptions).map(item => descriptionText(item, current)));
+      text = [`${current.title} по Сюцай\n${current.person}\nЧисло сознания: ${consciousness}. Миссия: ${mission}. Личный год: ${year}`, ...sections].join("\n\n");
     } else {
       text = await descriptionText(key, current);
     }
